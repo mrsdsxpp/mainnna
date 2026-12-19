@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "purpose": "6s 440 Hz gated speech surrogate + 900 Hz bed; no subjective speech/music assessment",
+  "duck_at_3s_db_vs_1s": -16.96,
+  "bed_at_5s_db_vs_1s": -0.0,
+  "decoded_i_lufs": -16.04,
+  "decoded_tp_dbtp": -8.65,
+  "channels": 2,
+  "sample_rate": "48000",
+  "lower_leak": "see separate video marker test",
+  "fade_endpoints": "PASS"
+}

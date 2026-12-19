@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "test": "all four injected peaks across four-hour synthetic feature array",
+  "cpu_wall_seconds": 0.1335,
+  "observed_s": [
+    180,
+    3300,
+    7500,
+    14389
+  ],
+  "python": "3.12.16",
+  "scope": "Not a multi-hour source decode/Windows/UI benchmark"
+}

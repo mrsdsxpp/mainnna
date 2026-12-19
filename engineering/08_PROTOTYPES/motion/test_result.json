@@ -1,0 +1,55 @@
+{
+  "system": "Linux x86_64 Python 3.12.16",
+  "elapsed_s": 12.801,
+  "results": {
+    "closed_ring": {
+      "seeds": 64,
+      "ticks_each": 300,
+      "contacts": 426,
+      "max_center_radius": 0.93695613,
+      "iteration_caps": 0
+    },
+    "open_ring": {
+      "directed_escapes": 20,
+      "directed_solids": 20
+    },
+    "moving_lip_contacts": 1,
+    "preview_fps": {
+      "tested": [
+        15,
+        30,
+        60
+      ],
+      "common_samples": 46,
+      "trace_sha256": "0c09880d73edd1ab189f24912bde587a2e413019d3b59b26b0b40fcf6841aaae"
+    },
+    "tower_four_runs": [
+      {
+        "seed": 11,
+        "warm_top_y_m": 1.4974767,
+        "end_top_xy_m": [
+          1.2698337,
+          0.2345185
+        ],
+        "min_final_vertex_y_m": -0.0011188,
+        "max_penetration_m": 0.0047813,
+        "audio_events_pre_filter": 40,
+        "digest": "aec495e72df602f3ee1d3ee2954d17aeca4db7a97696c07794d5e684ab4b89ca",
+        "displaced_of_8": 7
+      },
+      {
+        "seed": 107,
+        "warm_top_y_m": 1.4975061,
+        "end_top_xy_m": [
+          1.2768228,
+          0.2345512
+        ],
+        "min_final_vertex_y_m": -0.0011185,
+        "max_penetration_m": 0.0069935,
+        "audio_events_pre_filter": 38,
+        "digest": "0aa6d8eede3734d79383423e8e4acef854cdf01c28230f6dc03da01d4a65d172",
+        "displaced_of_8": 7
+      }
+    ]
+  }
+}

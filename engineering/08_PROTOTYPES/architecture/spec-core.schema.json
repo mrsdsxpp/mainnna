@@ -1,0 +1,630 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KINETRA public v1 structural contract subset",
+  "description": "Phase 02. Extension points in payload are deliberately open. Production also validates numeric relations, typed graph, refs, ACL and compatibility, domains and resource caps.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "ClipSpec"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "source_asset_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "start_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "candidate_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "crop_keys": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "source_asset_id",
+            "start_ms",
+            "end_ms",
+            "candidate_id",
+            "crop_keys"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "revision",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "CaptionSpec"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "clock": {
+              "const": "clip"
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "start_ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_ms": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "words": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "start_ms": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "end_ms": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "start_ms",
+                            "end_ms",
+                            "text"
+                          ],
+                          "additionalProperties": true
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "start_ms",
+                  "end_ms",
+                  "text",
+                  "words"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "style": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "clock",
+            "language",
+            "cues",
+            "style"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "revision",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "MotionSpec"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "scene_id": {
+              "enum": [
+                "ring_escape",
+                "marble_race",
+                "ball_multiplication",
+                "breakout",
+                "plinko",
+                "tower_collapse"
+              ]
+            },
+            "engine_build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fps_num": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fps_den": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "profile": {
+              "enum": [
+                "economy",
+                "balanced",
+                "performance"
+              ]
+            },
+            "sound_mode": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "scene_id",
+            "engine_build",
+            "seed",
+            "duration_ms",
+            "fps_num",
+            "fps_den",
+            "width",
+            "height",
+            "parameters",
+            "profile",
+            "sound_mode"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "revision",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "RenderSpec"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "asset_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "role",
+                  "asset_id",
+                  "sha256"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "clip_ref": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "ClipSpec"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motion_ref": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "MotionSpec"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "captions_ref": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "CaptionSpec"
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "composition": {
+              "type": "object",
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "layers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rect": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "type",
+                      "role",
+                      "rect"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "background",
+                "layers"
+              ],
+              "additionalProperties": true
+            },
+            "audio": {
+              "type": "object"
+            },
+            "profile": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "fps_num": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "fps_den": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "container": {
+                  "const": "mp4"
+                },
+                "video_codec": {
+                  "const": "h264"
+                },
+                "backend": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "fps_num",
+                "fps_den",
+                "container",
+                "video_codec",
+                "backend"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "source_refs",
+            "clip_ref",
+            "motion_ref",
+            "captions_ref",
+            "composition",
+            "audio",
+            "profile"
+          ],
+          "additionalProperties": true,
+          "not": {
+            "properties": {
+              "clip_ref": {
+                "type": "null"
+              },
+              "motion_ref": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "revision",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "WorkflowSpec"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "recipe": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "max_clips": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "op": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "after": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "key",
+                  "op",
+                  "after"
+                ],
+                "additionalProperties": true
+              },
+              "minItems": 1
+            },
+            "policy": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "recipe",
+            "mode",
+            "max_clips",
+            "nodes",
+            "policy"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "id",
+        "revision",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

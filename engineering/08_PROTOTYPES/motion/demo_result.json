@@ -1,0 +1,54 @@
+{
+  "system": "Linux x86_64 Python 3.12.16",
+  "elapsed_s": 5.336,
+  "results": [
+    {
+      "scene": "ring",
+      "seed": 107,
+      "raw_rgb_sha256": "db3a14515c16cda9b27d4656553a14b4ed0258123a844412151470f9fa55874a",
+      "source_pcm_sha256": "78eba875919c052cfeffe5372d0adbb1027088e88a35ec6d9cd5b2dede7a0df0",
+      "audible_events": 3,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 270,
+          "height": 480,
+          "duration": "4.000000",
+          "nb_read_frames": "120"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "4.000000",
+          "nb_read_frames": "188"
+        }
+      ],
+      "bytes": 93652
+    },
+    {
+      "scene": "tower",
+      "seed": 11,
+      "raw_rgb_sha256": "d1f364562957bb9bff655947ca66da9249652881a17927e96e52bbb73a5ce13f",
+      "source_pcm_sha256": "f03b96819ee76e9022e826459e465f7df765a423cb60ca4c42e0dbd734ddf20a",
+      "audible_events": 12,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 270,
+          "height": 480,
+          "duration": "4.000000",
+          "nb_read_frames": "120"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "48000",
+          "channels": 2,
+          "duration": "4.000000",
+          "nb_read_frames": "188"
+        }
+      ],
+      "bytes": 55642
+    }
+  ]
+}

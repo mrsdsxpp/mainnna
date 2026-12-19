@@ -1,0 +1,12 @@
+Flow spike; Python 3.12.16 SQLite 3.55.0 Linux
+test_cancel_prevents_visibility (__main__.FlowChecks.test_cancel_prevents_visibility) ... ok
+test_concurrent_claim (__main__.FlowChecks.test_concurrent_claim) ... ok
+test_crash_after_commit_and_integrity (__main__.FlowChecks.test_crash_after_commit_and_integrity) ... ok
+test_crash_before_commit_and_fence (__main__.FlowChecks.test_crash_before_commit_and_fence) ... ok
+test_dependencies_and_backoff (__main__.FlowChecks.test_dependencies_and_backoff) ... ok
+test_submit_dedup (__main__.FlowChecks.test_submit_dedup) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.221s
+
+OK

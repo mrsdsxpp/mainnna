@@ -1,0 +1,223 @@
+[
+  {
+    "schema_version": 1,
+    "kind": "ClipSpec",
+    "id": "59477d17-ad81-49d4-a124-000000000001",
+    "revision": 1,
+    "payload": {
+      "source_asset_id": "59477d17-ad81-49d4-a124-000000000080",
+      "start_ms": 1234,
+      "end_ms": 2235,
+      "candidate_id": null,
+      "crop_keys": []
+    }
+  },
+  {
+    "schema_version": 1,
+    "kind": "CaptionSpec",
+    "id": "59477d17-ad81-49d4-a124-000000000002",
+    "revision": 1,
+    "payload": {
+      "clock": "clip",
+      "language": "ru",
+      "cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 450,
+          "text": "Старт",
+          "words": null
+        },
+        {
+          "start_ms": 460,
+          "end_ms": 990,
+          "text": "Да",
+          "words": [
+            {
+              "start_ms": 460,
+              "end_ms": 990,
+              "text": "Да"
+            }
+          ]
+        }
+      ],
+      "style": {
+        "preset_id": "readable"
+      }
+    }
+  },
+  {
+    "schema_version": 1,
+    "kind": "MotionSpec",
+    "id": "59477d17-ad81-49d4-a124-000000000003",
+    "revision": 1,
+    "payload": {
+      "scene_id": "ring_escape",
+      "engine_build": "kin-physics-v1",
+      "seed": 15,
+      "duration_ms": 1001,
+      "fps_num": 30,
+      "fps_den": 1,
+      "width": 270,
+      "height": 480,
+      "parameters": {
+        "gravity_y_m_s2": 1.35,
+        "rings": 1,
+        "outer_radius_m": 1,
+        "gap_half_angle_rad": 0.54,
+        "ball_radius_m": 0.048,
+        "omega_rad_s": 1.35
+      },
+      "profile": "balanced",
+      "sound_mode": "standalone",
+      "palette_id": "vesper",
+      "camera_id": "fixed"
+    }
+  },
+  {
+    "schema_version": 1,
+    "kind": "RenderSpec",
+    "id": "59477d17-ad81-49d4-a124-000000000004",
+    "revision": 1,
+    "payload": {
+      "source_refs": [
+        {
+          "role": "main",
+          "asset_id": "59477d17-ad81-49d4-a124-000000000080",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "clip_ref": {
+        "kind": "ClipSpec",
+        "id": "59477d17-ad81-49d4-a124-000000000001",
+        "revision": 1
+      },
+      "motion_ref": {
+        "kind": "MotionSpec",
+        "id": "59477d17-ad81-49d4-a124-000000000003",
+        "revision": 1
+      },
+      "captions_ref": {
+        "kind": "CaptionSpec",
+        "id": "59477d17-ad81-49d4-a124-000000000002",
+        "revision": 1
+      },
+      "composition": {
+        "background": "#101318",
+        "layers": [
+          {
+            "key": "upper",
+            "type": "video",
+            "role": "main",
+            "rect": [
+              0,
+              0,
+              1,
+              0.65
+            ],
+            "fit": "contain",
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "zoom": 1
+          },
+          {
+            "key": "lower",
+            "type": "motion",
+            "role": "motion",
+            "rect": [
+              0,
+              0.65,
+              1,
+              0.35
+            ],
+            "fit": "cover",
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "zoom": 1
+          }
+        ]
+      },
+      "audio": {
+        "main_gain_db": 0,
+        "lower_muted": true
+      },
+      "profile": {
+        "width": 720,
+        "height": 1280,
+        "fps_num": 30,
+        "fps_den": 1,
+        "container": "mp4",
+        "video_codec": "h264",
+        "backend": "cpu"
+      }
+    }
+  },
+  {
+    "schema_version": 1,
+    "kind": "WorkflowSpec",
+    "id": "59477d17-ad81-49d4-a124-000000000005",
+    "revision": 1,
+    "payload": {
+      "recipe": "local_clips_v1",
+      "mode": "review",
+      "max_clips": 3,
+      "nodes": [
+        {
+          "key": "probe",
+          "op": "probe",
+          "after": []
+        },
+        {
+          "key": "score",
+          "op": "analyze_candidates",
+          "after": [
+            "probe"
+          ]
+        },
+        {
+          "key": "choose",
+          "op": "select_clips",
+          "after": [
+            "score"
+          ]
+        },
+        {
+          "key": "compose",
+          "op": "compose",
+          "after": [
+            "choose"
+          ]
+        },
+        {
+          "key": "gate",
+          "op": "review",
+          "after": [
+            "compose"
+          ]
+        },
+        {
+          "key": "emit",
+          "op": "render_verify_index",
+          "after": [
+            "gate"
+          ]
+        },
+        {
+          "key": "handoff",
+          "op": "prepare_export",
+          "after": [
+            "emit"
+          ]
+        }
+      ],
+      "policy": {
+        "analysis": "local_fallback",
+        "captions_on_missing": "omit_with_notice",
+        "output": "local_only"
+      }
+    }
+  }
+]

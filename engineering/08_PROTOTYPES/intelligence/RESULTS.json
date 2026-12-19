@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "checks": [
+    "four disjoint events in synthetic 120 s",
+    "first seed has en pair evidence and audio",
+    "quiet ru pair kept with both cue IDs",
+    "visual transition independently generates candidate",
+    "proposals exclude overlaps",
+    "bounds/timing/length",
+    "requested quota upper bound",
+    "deterministic repeated run",
+    "missing models and transcript: two sound candidates",
+    "missing signals do not fabricate results",
+    "visual without audio",
+    "duration/proxy mismatch explicit",
+    "malformed cue rejected",
+    "bad duration rejected"
+  ],
+  "elapsed_s_heterogeneous_cli_median": 0.0766,
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "inputs": "120s deterministic mono 4000Hz, 32x18 1fps proxy, 4 written cues; no real media / ASR",
+  "result": {
+    "algorithm": "intelligence-spike/1",
+    "time_unit": "source_relative_us",
+    "source_id": "342b53864d52b8c3bcca",
+    "duration_us": 120000000,
+    "modalities": [
+      "audio",
+      "visual",
+      "story"
+    ],
+    "candidates": [
+      {
+        "id": "cand_20bccc5f3108fb36",
+        "start_us": 77000000,
+        "end_us": 89000000,
+        "peak_us": 83000000,
+        "score": 91.0,
+        "coverage": 1.0,
+        "components": {
+          "audio": 1.0,
+          "visual": 0.0,
+          "story": 1.0
+        },
+        "evidence": [
+          {
+            "kind": "audio",
+            "v": 1.0,
+            "at_us": 83000000
+          },
+          {
+            "kind": "story",
+            "v": 1.0,
+            "at_us": 83000000,
+            "cue_ids": [
+              "e1",
+              "e2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cand_6810450d47837d2a",
+        "start_us": 18500000,
+        "end_us": 30500000,
+        "peak_us": 24500000,
+        "score": 75.2,
+        "coverage": 1.0,
+        "components": {
+          "audio": 1.0,
+          "visual": 0.0,
+          "story": 0.0
+        },
+        "evidence": [
+          {
+            "kind": "audio",
+            "v": 1.0,
+            "at_us": 24500000
+          }
+        ]
+      },
+      {
+        "id": "cand_a8f40decd2269768",
+        "start_us": 44000000,
+        "end_us": 56000000,
+        "peak_us": 50000000,
+        "score": 70.8,
+        "coverage": 1.0,
+        "components": {
+          "audio": 0.0,
+          "visual": 0.0,
+          "story": 1.0
+        },
+        "evidence": [
+          {
+            "kind": "story",
+            "v": 1.0,
+            "at_us": 50000000,
+            "cue_ids": [
+              "r1",
+              "r2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cand_613a42681273e4e0",
+        "start_us": 96500000,
+        "end_us": 108500000,
+        "peak_us": 102500000,
+        "score": 64.0,
+        "coverage": 1.0,
+        "components": {
+          "audio": 0.0,
+          "visual": 1.0,
+          "story": 0.0
+        },
+        "evidence": [
+          {
+            "kind": "visual",
+            "v": 1.0,
+            "at_us": 102500000
+          }
+        ]
+      }
+    ],
+    "status": "ok",
+    "title_mode": "none_in_spike"
+  }
+}

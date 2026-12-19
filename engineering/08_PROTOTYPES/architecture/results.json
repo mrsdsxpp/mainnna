@@ -1,0 +1,22 @@
+{
+  "environment": {
+    "platform": "linux",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "passed": 11,
+  "checks": [
+    "five_envelopes_reject_bool_revision",
+    "exclusive_ms_cfr_rational_and_audio_clock",
+    "preserve_common_epoch_and_track_offset",
+    "cue_source_mapping_and_no_fabricated_words",
+    "fixture_workflow_is_ordered_dag",
+    "fresh_migration_with_wal",
+    "immutable_revision_and_stale_editor_cas",
+    "reject_cross_project_ref",
+    "dedup_project_key_and_invalid_lease_rejected",
+    "expired_heartbeat_and_replaced_epoch_blocked",
+    "sqlite_backup_preserves_snapshot"
+  ],
+  "limits": "isolated DDL and sample data, no production/runtime claim"
+}
